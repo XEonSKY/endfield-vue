@@ -1,0 +1,64 @@
+/* 展厅页：与体验站共用同一份版式类；只作用于展厅组件，不碰文档正文 */
+.site-main {
+    width: 100%;
+    max-width: 1280px;
+    padding: 32px 24px 80px;
+    margin: 0 auto;
+}
+
+.site-kicker {
+    margin: 0;
+    color: var(--ef-ink-tertiary);
+    font-family: var(--font-tech);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+}
+
+.site-title {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.site-lead {
+    max-width: 46rem;
+    margin: 16px 0 0;
+    color: var(--ef-ink-secondary);
+    font-size: var(--text-base);
+}
+
+.site-link {
+    color: var(--ef-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.site-section {
+    margin-top: 48px;
+}
+
+.site-divider {
+    height: 1px;
+    margin: 24px 0;
+    background: var(--ef-line);
+}
+
+@media (max-width: 720px) {
+    .site-main {
+        padding: 24px 16px 64px;
+    }
+
+    .site-title {
+        font-size: var(--text-3xl);
+    }
+}

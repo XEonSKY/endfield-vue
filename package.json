@@ -1,0 +1,43 @@
+{
+    "name": "endfield-vue-monorepo",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "终末地风格 Vue 3 组件库（完全独立实现）",
+    "homepage": "https://ef.xeonsky.com",
+    "workspaces": [
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "vitepress dev --port 3250",
+        "dev:docs": "vitepress dev --port 3250",
+        "build": "bun run build:ui && bun run build:docs",
+        "build:ui": "bun run --filter \"endfield-vue\" build",
+        "build:docs": "vitepress build",
+        "preview": "vitepress preview --port 3250",
+        "preview:docs": "vitepress preview --port 3250",
+        "type-check": "bun run type-check:ui",
+        "type-check:ui": "bun run --filter \"endfield-vue\" type-check",
+        "lint": "eslint . --cache",
+        "lint:fix": "eslint . --fix --cache",
+        "check": "bun run lint && bun run type-check"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^6.0.1",
+        "@types/node": "^26.6.11",
+        "eslint": "^10.15.0",
+        "eslint-plugin-vue": "^10.12.1",
+        "globals": "^17.14.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.73.0",
+        "vitepress": "^1.6.4",
+        "vue": "^3.5.46",
+        "vue-eslint-parser": "^10.4.2",
+        "endfield-vue": "workspace:*",
+        "jiti": "^2.6.1"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}

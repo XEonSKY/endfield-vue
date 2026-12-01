@@ -1,0 +1,138 @@
+/*
+ * endfield-vue-monorepo 母题工具类
+ *
+ * 对应 endfield-ui packages/ui/src/styles/utilities.css，改写为纯 CSS 类。
+ * 只画形状、不带语义；组件通过 class 组合使用。
+ */
+
+/* 斜纹：6px 方格、-45° */
+.ef-hatch {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--hatch-color, color-mix(in srgb, var(--ef-ink) 5%, transparent)) 0 var(--hatch-width, 1.9px),
+        transparent 0 calc(var(--hatch-size) * 0.7071)
+    );
+}
+
+.ef-hatch-mid {
+    --hatch-color: var(--color-neutral-700);
+    --hatch-width: 1.5px;
+}
+
+.ef-hatch-fine {
+    --hatch-color: color-mix(in srgb, var(--ef-ink) 60%, transparent);
+    --hatch-width: 0.75px;
+}
+
+/* 警示条纹：黄黑 45° 宽条 */
+.ef-hazard {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--color-signal) 0 var(--hazard-size, 12px),
+        var(--color-neutral-900) var(--hazard-size, 12px) calc(var(--hazard-size, 12px) * 2)
+    );
+}
+
+/* 切角 */
+.ef-cut-tr {
+    clip-path: polygon(0 0, calc(100% - var(--cut, var(--cut-md))) 0, 100% var(--cut, var(--cut-md)), 100% 100%, 0 100%);
+}
+
+.ef-cut-br {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut, var(--cut-md))), calc(100% - var(--cut, var(--cut-md))) 100%, 0 100%);
+}
+
+.ef-cut-diagonal {
+    clip-path: polygon(var(--cut, var(--cut-md)) 0, 100% 0, 100% calc(100% - var(--cut, var(--cut-md))), calc(100% - var(--cut, var(--cut-md))) 100%, 0 100%, 0 var(--cut, var(--cut-md)));
+}
+
+/* 斜楔 */
+.ef-wedge {
+    clip-path: polygon(var(--wedge, var(--cut-md)) 0, 100% 0, calc(100% - var(--wedge, var(--cut-md))) 100%, 0 100%);
+}
+
+.ef-wedge-l {
+    clip-path: polygon(var(--wedge, var(--cut-md)) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ef-wedge-r {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--wedge, var(--cut-md))) 100%, 0 100%);
+}
+
+/* 角括号：四角各一个 L 形短线 */
+.ef-corner-brackets::after {
+    --_c: var(--bracket-color, var(--ef-ink));
+    --_w: var(--bracket-width, 2px);
+    --_l: var(--bracket-arm, 12px);
+    content: "";
+    position: absolute;
+    inset: calc(var(--bracket-offset, 4px) * -1);
+    pointer-events: none;
+    background:
+        linear-gradient(var(--_c) 0 0) 0 0 / var(--_l) var(--_w),
+        linear-gradient(var(--_c) 0 0) 0 0 / var(--_w) var(--_l),
+        linear-gradient(var(--_c) 0 0) 100% 0 / var(--_l) var(--_w),
+        linear-gradient(var(--_c) 0 0) 100% 0 / var(--_w) var(--_l),
+        linear-gradient(var(--_c) 0 0) 0 100% / var(--_l) var(--_w),
+        linear-gradient(var(--_c) 0 0) 0 100% / var(--_w) var(--_l),
+        linear-gradient(var(--_c) 0 0) 100% 100% / var(--_l) var(--_w),
+        linear-gradient(var(--_c) 0 0) 100% 100% / var(--_w) var(--_l);
+    background-repeat: no-repeat;
+}
+
+/* 镂空字 */
+.ef-ghost-hatch {
+    color: transparent;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--ghost-ink, var(--ef-ink)) 0 0.75px,
+        transparent 0 calc(var(--hatch-size) * 0.7071)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0.6;
+}
+
+.ef-ghost-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ghost-ink, color-mix(in srgb, var(--ef-ink) 22%, transparent));
+}
+
+/* 底纹 */
+.ef-dot-grid {
+    background-image: radial-gradient(
+        circle,
+        var(--dot-color, color-mix(in srgb, var(--ef-ink) 10%, transparent)) var(--dot-size, 1px),
+        transparent calc(var(--dot-size, 1px) + 0.5px)
+    );
+    background-size: var(--dot-gap, 16px) var(--dot-gap, 16px);
+}
+
+.ef-blueprint-grid {
+    --_g: var(--grid-color, color-mix(in srgb, var(--ef-ink) 6%, transparent));
+    background-image:
+        linear-gradient(var(--_g) 1px, transparent 1px),
+        linear-gradient(90deg, var(--_g) 1px, transparent 1px);
+    background-size: var(--grid-gap, 72px) var(--grid-gap, 72px);
+}
+
+.ef-contour {
+    background-color: var(--contour-color, color-mix(in srgb, var(--ef-ink) 18%, transparent));
+    -webkit-mask: var(--contour-image) var(--contour-position, 100% 100%) / var(--contour-size, 30rem) no-repeat;
+    mask: var(--contour-image) var(--contour-position, 100% 100%) / var(--contour-size, 30rem) no-repeat;
+}
+
+/* 竖条变箭头 */
+.ef-marker-bar {
+    clip-path: polygon(0 0, var(--marker-bar, 3px) 0, var(--marker-bar, 3px) 100%, 0 100%);
+}
+
+.ef-marker-arrow {
+    clip-path: polygon(0 20%, 100% 50%, 0 80%, 0 80%);
+}
+
+/* 焦点环：组件统一用它，保证键盘可见 */
+.ef-focus-ring:focus-visible {
+    outline: 2px solid var(--ef-focus);
+    outline-offset: 2px;
+}

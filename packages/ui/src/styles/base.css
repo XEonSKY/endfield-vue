@@ -1,0 +1,51 @@
+/* 基础排版：库只声明字体栈，不负责加载字体 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--ef-surface);
+    color: var(--ef-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ef-latin {
+    font-family: var(--font-latin);
+}
+
+.ef-tech {
+    font-family: var(--font-tech);
+    font-variant-numeric: tabular-nums;
+}
+
+.ef-mono {
+    font-family: var(--font-mono);
+}
+
+.ef-display {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+}
+
+/*
+ * 减少动态效果：组件里不必逐条写媒体查询。
+ * 过渡与动画压到 0.01ms 而不是 0，保留 transitionend / animationend 事件，
+ * 依赖它们做收尾的逻辑（浮层、列表离开）仍然能正常结束。
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

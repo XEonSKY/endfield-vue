@@ -1,0 +1,254 @@
+/* 文档站：把 VitePress 的排版接到 Endfield 令牌上 */
+:root {
+    --vp-c-brand-1: #6b5d00;
+    --vp-c-brand-2: #191919;
+    --vp-c-brand-3: #fffa00;
+    --vp-c-brand-soft: rgb(255 250 0 / 0.16);
+    --vp-font-family-base: var(--font-sans);
+    --vp-font-family-mono: var(--font-mono);
+}
+
+.dark {
+    --vp-c-brand-1: #fffa00;
+    --vp-c-brand-2: #fffa00;
+    --vp-c-brand-3: #eeea00;
+    --vp-c-brand-soft: rgb(255 250 0 / 0.12);
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+/* 代码块与表格用直角，和组件语言一致 */
+.vp-doc div[class*="language-"],
+.vp-doc table {
+    border-radius: 0;
+}
+
+.vp-doc table {
+    display: table;
+    width: 100%;
+    font-size: var(--text-sm);
+}
+
+.vp-doc th {
+    font-family: var(--font-tech);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-align: left;
+}
+
+.vp-doc h2 {
+    padding-top: 32px;
+    border-top: 1px solid var(--ef-line);
+}
+
+.vp-doc h3 {
+    margin-top: 24px;
+}
+
+.vp-doc a {
+    text-underline-offset: 3px;
+}
+
+/* 首页 hero 用信号黄做记号 */
+.VPHero .name {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.VPHero .text {
+    font-family: var(--font-latin);
+    font-weight: 400;
+}
+
+.VPButton.brand {
+    color: var(--ef-on-action);
+    background-color: var(--ef-action);
+    border: 0;
+    border-radius: var(--radius-sm);
+}
+
+.VPButton.brand:hover {
+    background-color: var(--ef-action-pressed);
+}
+
+.vp-doc .custom-block {
+    border-radius: 0;
+}
+
+/* 展厅与组合示例页：整页交给组件库渲染，文档壳只保留页头与边距 */
+.VPPage .gallery-fallback {
+    padding: 96px 24px;
+    color: var(--ef-ink-tertiary);
+    font-family: var(--font-tech);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-label);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* —— 把 VitePress 的界面变量接到组件库令牌上 —— */
+:root {
+    --vp-c-bg: var(--ef-surface);
+    --vp-c-bg-alt: var(--ef-surface-sunken);
+    --vp-c-bg-elv: var(--ef-surface-raised);
+    --vp-c-bg-soft: var(--ef-surface-muted);
+    --vp-c-text-1: var(--ef-ink);
+    --vp-c-text-2: var(--ef-ink-secondary);
+    --vp-c-text-3: var(--ef-ink-tertiary);
+    --vp-c-divider: var(--ef-line);
+    --vp-c-border: var(--ef-line);
+    --vp-c-gutter: var(--ef-line);
+    --vp-code-block-bg: var(--ef-surface-sunken);
+    --vp-code-line-number-color: var(--ef-ink-tertiary);
+}
+
+/* 导航：与组件同一套直角、边线与 160ms 过渡 */
+.VPNavBar {
+    border-bottom: 1px solid var(--ef-line);
+    backdrop-filter: blur(8px);
+}
+
+.VPNavBar.has-sidebar .content {
+    border-bottom: 1px solid var(--ef-line);
+}
+
+.VPNavBarTitle .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .text {
+    border-radius: var(--radius-sm);
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+    color: var(--ef-ink);
+    background-color: var(--ef-surface-muted);
+}
+
+/* 搜索按钮：做成库里的控件形状，快捷键提示做成键帽 */
+.DocSearch-Button {
+    border: 1px solid var(--ef-line);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.DocSearch-Button:hover {
+    background-color: var(--ef-surface-muted);
+    border-color: var(--ef-line-strong);
+}
+
+.DocSearch-Button .DocSearch-Button-Keys {
+    gap: 3px;
+}
+
+.DocSearch-Button .DocSearch-Button-Key {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    color: var(--ef-ink-secondary);
+    font-family: var(--font-tech);
+    font-size: 10px;
+    line-height: 16px;
+    background: var(--ef-surface);
+    border: 1px solid var(--ef-line-strong);
+    border-radius: 2px;
+    box-shadow: none;
+    transition: color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* 侧栏：当前项用行动色左缘条标出，悬停只换底色 */
+.VPSidebarItem .text {
+    transition: color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+    font-family: var(--font-tech);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+}
+
+.VPSidebarItem.is-active > .item .text {
+    color: var(--ef-ink);
+}
+
+.VPSidebarItem.is-active > .item {
+    position: relative;
+}
+
+.VPSidebarItem.is-active > .item::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 3px;
+    content: "";
+    background: var(--ef-action);
+}
+
+/* 本页目录：跟随滚动的高亮也加一段短过渡 */
+.VPDocAsideOutline .outline-link {
+    transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.VPDocAsideOutline .outline-marker {
+    background-color: var(--ef-action);
+    transition: top var(--duration-base) var(--ease-exit);
+}
+
+/* 上一页 / 下一页：悬停时边线加深、轻微抬起 */
+.VPDocFooter .pager-link {
+    border: 1px solid var(--ef-line);
+    border-radius: 0;
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.VPDocFooter .pager-link:hover {
+    background-color: var(--ef-surface-muted);
+    border-color: var(--ef-line-strong);
+    transform: translateY(-1px);
+}
+
+/* 首页特性卡：与面板同一种直角与 1px 线 */
+.VPFeature {
+    border: 1px solid var(--ef-line);
+    border-radius: 0;
+    background-color: var(--ef-surface);
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.VPFeature:hover {
+    background-color: var(--ef-surface-muted);
+    border-color: var(--ef-line-strong);
+    transform: translateY(-2px);
+}
+
+.VPButton {
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+/* 局部搜索面板：直角 + 令牌底色 */
+.VPLocalSearchBox .shell {
+    border: 1px solid var(--ef-line-strong);
+    border-radius: 0;
+    background: var(--ef-surface-raised);
+}
