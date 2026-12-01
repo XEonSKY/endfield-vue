@@ -78,7 +78,8 @@ cd packages/ui && bun run build
 ## 发布
 
 - 文档：推送到 `main` 后由 `.github/workflows/docs-pages.yml` 构建并发布到 GitHub Pages，域名 `ef.xeonsky.com`（`docs/public/CNAME`）。
-- 组件库：推 `v*` 标签（如 `v0.1.0`）触发 `.github/workflows/publish-npm.yml`，按标签版本发布到 npm；仓库需配置 `NPM_TOKEN` secret。
+- 组件库：推 `v*` 标签（如 `v0.0.2`）触发 `.github/workflows/publish-npm.yml`，按标签版本发布到 npm；仓库需配置 `NODE_AUTH_TOKEN` secret。
+- 两个工作流在 checkout 前都设置 `init.defaultObjectFormat=sha256`：仓库是 SHA-256 对象格式，不设置会让 checkout 报 `mismatched algorithms`。
 
 ## 工作习惯（重要）
 
