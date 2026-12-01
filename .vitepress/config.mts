@@ -1,6 +1,10 @@
 import { defineConfig } from "vitepress";
+import { fileURLToPath } from "node:url";
 
 import { demoCodePlugin } from "./plugins/demo-code";
+
+/** 文档站直连组件库源码，发布包则指向构建产物 dist */
+const source = (path: string) => fileURLToPath(new URL(`../packages/ui/${path}`, import.meta.url));
 
 /** 组件文档分组：新增组件时同步这里与 docs/components/<slug>.md */
 const componentGroups = [
@@ -436,6 +440,15 @@ export default defineConfig({
         }
     },
     vite: {
+        resolve: {
+            alias: [
+                { find: /^endfield-vue$/, replacement: source("src/index.ts") },
+                { find: "endfield-vue/styles.css", replacement: source("src/styles/index.css") },
+                { find: "endfield-vue/theme.css", replacement: source("src/styles/tokens.css") },
+                { find: "endfield-vue/utilities.css", replacement: source("src/styles/utilities.css") },
+                { find: "endfield-vue/resolver", replacement: source("src/resolver.js") }
+            ]
+        },
         ssr: {
             noExternal: ["endfield-vue"]
         }

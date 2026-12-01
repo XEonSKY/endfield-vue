@@ -61,7 +61,7 @@ cd packages/ui && bun run build
 
 ### 构建与依赖
 
-- `packages/ui` 的 `exports` 指向 `src`（工作区源码直连，文档站免构建即可热更新）；`vite build` 产出 `dist` 供发布。
+- `packages/ui` 的 `exports` 指向 `dist`（发布包入口）；文档站通过 `.vitepress/config.mts` 的 alias 直连 `src`，保留热更新。
 - `vue`、`dayjs`、`@vueuse/core`、`@floating-ui/dom` 为外部依赖，不打包进产物。
 - 新增组件后由维护者统一在 `packages/ui/src/index.ts` 追加导出与插件注册；子代理不要改这个文件。
 

@@ -22,7 +22,7 @@
     },
     "packages/ui": {
       "name": "endfield-vue",
-      "version": "0.1.0",
+      "version": "0.0.1",
       "dependencies": {
         "@floating-ui/dom": "^1.7.4",
         "@vueuse/core": "^14.1.0",
